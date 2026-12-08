@@ -8,7 +8,7 @@ export default function Contact() {
       <div className="container">
         <div className="contact-grid scroll-reveal" ref={ref}>
           <div className="contact-info">
-            <h3>Mom's Cooking</h3>
+            <h3>Yamy Seafood &amp; Grill</h3>
             
             <div className="contact-detail">
               <span className="contact-detail-icon">📍</span>
@@ -58,7 +58,7 @@ export default function Contact() {
               allowFullScreen=""
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Mom's Cooking Location"
+              title="Yamy Seafood & Grill Location"
             ></iframe>
           </div>
         </div>

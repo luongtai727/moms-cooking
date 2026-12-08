@@ -31,8 +31,18 @@ export default function AdminLayout() {
     <div className="admin-layout">
       <aside className={`admin-sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="admin-sidebar-brand">
-          <h2>Mom's <span>Cooking</span></h2>
-          <p>Admin Panel</p>
+          <div>
+            <h2>Yamy <span>Seafood &amp; Grill</span></h2>
+            <p>Admin Panel</p>
+          </div>
+          <button
+            type="button"
+            className="admin-sidebar-close"
+            onClick={() => setSidebarOpen(false)}
+            aria-label="Close sidebar"
+          >
+            ✕
+          </button>
         </div>
 
         <nav className="admin-nav">
@@ -62,9 +72,22 @@ export default function AdminLayout() {
       </aside>
 
       <main className="admin-main">
-        <button className="admin-mobile-toggle" onClick={() => setSidebarOpen(!sidebarOpen)}>
-          ☰
-        </button>
+        <div className="admin-mobile-topbar">
+          <button
+            type="button"
+            className="admin-mobile-toggle"
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            aria-label="Open menu navigation"
+          >
+            ☰
+          </button>
+          <div className="admin-mobile-title">
+            Yamy <span>Admin</span>
+          </div>
+          <a href="/" className="admin-btn-secondary" style={{ textDecoration: 'none' }}>
+            View Site
+          </a>
+        </div>
         {renderContent()}
       </main>
 

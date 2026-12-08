@@ -35,7 +35,7 @@ if (process.env.NODE_ENV === 'production') {
 app.listen(PORT, () => {
   console.log(`
   ╔══════════════════════════════════════════╗
-  ║   🍣 Mom's Cooking API Server           ║
+  ║   🦐 Yamy Seafood & Grill API Server     ║
   ║   Running on http://localhost:${PORT}       ║
   ╚══════════════════════════════════════════╝
   `);

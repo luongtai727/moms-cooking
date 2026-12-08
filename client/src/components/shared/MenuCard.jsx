@@ -3,9 +3,10 @@ import { useScrollReveal } from '../../hooks/useScrollReveal';
 
 export default function MenuCard({ item, featured = false, showImage = true }) {
   const ref = useScrollReveal();
+  const isUnavailable = item.is_available === 0 || item.is_available === false;
 
   return (
-    <div className={`menu-card ${featured ? 'featured' : ''} scroll-reveal`} ref={ref}>
+    <div className={`menu-card ${featured ? 'featured' : ''} ${isUnavailable ? 'is-unavailable-card' : ''} scroll-reveal`} ref={ref}>
       {showImage && (
         <div className="menu-card-image">
           {item.image ? (
@@ -13,11 +14,16 @@ export default function MenuCard({ item, featured = false, showImage = true }) {
           ) : (
             <div className="placeholder-img">{item.category_slug === 'iron-grill' ? '🔥' : item.category_slug === 'bento-box' ? '🍱' : item.category_slug === 'seafood-boil' ? '🦐' : item.category_slug === 'wings' ? '🍗' : item.category_slug === 'fried-baskets' ? '🧺' : '🍽️'}</div>
           )}
-          {item.badge && (
+          {(item.badge || isUnavailable) && (
             <div className="menu-card-badge">
-              <span className={`badge ${item.badge === 'BEST SELLER' ? 'badge-red' : 'badge-gold'}`}>
-                {item.badge}
-              </span>
+              {item.badge && (
+                <span className={`badge ${item.badge === 'BEST SELLER' ? 'badge-red' : 'badge-gold'}`}>
+                  {item.badge}
+                </span>
+              )}
+              {isUnavailable && (
+                <span className="badge badge-unavailable">Unavailable</span>
+              )}
             </div>
           )}
         </div>

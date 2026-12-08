@@ -36,7 +36,7 @@ export default function Navbar() {
       <nav className={`navbar ${scrolled ? 'scrolled' : ''}`} id="navbar">
         <div className="navbar-inner">
           <a href="#" className="navbar-brand" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            Mom's <span>Cooking</span>
+            Yamy <span>Seafood &amp; Grill</span>
           </a>
 
           <div className="navbar-links">

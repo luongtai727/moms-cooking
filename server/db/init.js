@@ -70,19 +70,23 @@ function initializeDatabase() {
   if (catCount.count === 0) {
     const insertCat = db.prepare('INSERT INTO categories (name, slug, display_order, icon) VALUES (?, ?, ?, ?)');
     const categories = [
-      ['House Favorites', 'house-favorites', 1, '⭐'],
-      ['Iron Grill Specialties', 'iron-grill', 2, '🔥'],
-      ['Bento Box', 'bento-box', 3, '🍱'],
-      ['Seafood Boil', 'seafood-boil', 4, '🦐'],
+      ['Yamy Seafood Experience & Feasts', 'house-favorites', 1, '⭐'],
+      ['Grill Specialties (Iron)', 'iron-grill', 2, '🔥'],
+      ['Bento Box (Iron Grill)', 'bento-box', 3, '🍱'],
+      ['Seafood Boil (Cajun)', 'seafood-boil', 4, '🦐'],
       ['Wings', 'wings', 5, '🍗'],
-      ['Fried Seafood Baskets', 'fried-baskets', 6, '🧺'],
-      ['Mom\'s Special Rice', 'special-rice', 7, '🍚'],
-      ['Drinks & Refreshers', 'drinks', 8, '🥤'],
-      ['Soup', 'soup', 9, '🍜'],
+      ['Fried Seafood', 'fried-baskets', 6, '🧺'],
+      ['Yamy Special Iron Rice', 'special-rice', 7, '🍚'],
+      ['Yamy Refreshers & Drinks', 'drinks', 8, '🥤'],
+      ['Soup', 'soup', 9, '🥣'],
       ['Appetizers', 'appetizers', 10, '🥟'],
-      ['PoBoy', 'poboy', 11, '🥖'],
-      ['Pasta', 'pasta', 12, '🍝'],
-      ['Sides', 'sides', 13, '🥗'],
+      ['Yamy Cajun Ramen Fusion', 'cajun-ramen', 11, '🍜'],
+      ['Yamy Cajun Sandwich', 'cajun-sandwich', 12, '🥪'],
+      ['Chicken Nuggets & Kids Meal', 'nuggets-kids', 13, '🐥'],
+      ['Po\'Boy & Pasta', 'poboy', 14, '🥖'],
+      ['Grilled Cajun Seafood', 'grilled-cajun-seafood', 15, '🐟'],
+      ['Beignets', 'beignets', 16, '🥐'],
+      ['Sides', 'sides', 17, '🥗'],
     ];
     const insertMany = db.transaction((cats) => {
       for (const c of cats) insertCat.run(...c);
@@ -105,87 +109,148 @@ function initializeDatabase() {
     };
 
     const items = [
-      // House Favorites
-      [getCatId('house-favorites'), 'Date Night Combo', 'Iron Grilled Chicken or Shrimp, Large Mom\'s Special Rice, 6 Fried Shrimp, 6 Gyoza, 2 Drinks', 34.99, '$34.99', 'POPULAR', 1, 1, '[]'],
-      [getCatId('house-favorites'), 'Family Feast', 'Perfect for the whole family. Includes a variety of our best dishes.', 84.99, '$84.99', '', 1, 2, '[]'],
-      [getCatId('house-favorites'), 'Party Pack', 'Great for parties and gatherings. Feeds 8-10 people.', 149.99, '$149.99', '', 0, 3, '[]'],
-      [getCatId('house-favorites'), 'Ultimate Crew Feast', 'The ultimate feast for large groups. Feeds 12-15 people.', 229.99, '$229.99', 'BEST VALUE', 0, 4, '[]'],
+      // Yamy Seafood Experience & Feasts (house-favorites)
+      [
+        getCatId('house-favorites'),
+        'Yamy Seafood Experience',
+        'Boiled + Fried Seafood: 8 Boiled Shrimp combo, 1 pc Cajun Sausage, 2 pcs Fried Catfish, 5 Fried Shrimp, Fries, Hush Puppies, Coleslaw ($47.93 Value — Save $18.94)',
+        28.99,
+        '$28.99',
+        'SIGNATURE',
+        1,
+        1,
+        '[]',
+      ],
+      [
+        getCatId('house-favorites'),
+        'Family Seafood Feast',
+        'Perfect for 4 Adults. Includes: 2 Snow Crab Clusters, 3 lb Crawfish, 3 lb Black Mussels, 24 Shrimp, 4 Classic Sides',
+        127.99,
+        '$127.99',
+        'BEST VALUE',
+        1,
+        2,
+        '[]',
+      ],
+      [
+        getCatId('house-favorites'),
+        'Fried Sampler',
+        'Choose any 3: Catfish, Shrimp, Oyster, Chicken Tenders, Cajun Pork Strips. Basket includes Fries, Hush Puppies & Coleslaw',
+        40.99,
+        '$40.99',
+        'POPULAR',
+        1,
+        3,
+        '[]',
+      ],
 
-      // Iron Grill
-      [getCatId('iron-grill'), 'Iron Grilled Chicken', 'Includes Mixed Vegetables + Choice of Rice', 16.99, '$16.99', '', 0, 1, '[]'],
-      [getCatId('iron-grill'), 'Iron Grilled Shrimp', 'Includes Mixed Vegetables + Choice of Rice', 17.99, '$17.99', '', 0, 2, '[]'],
-      [getCatId('iron-grill'), 'Iron Grilled Steak', 'Includes Mixed Vegetables + Choice of Rice', 18.99, '$18.99', '', 0, 3, '[]'],
-      [getCatId('iron-grill'), 'Iron Grilled Salmon', 'Includes Mixed Vegetables + Choice of Rice', 18.99, '$18.99', '', 0, 4, '[]'],
-      [getCatId('iron-grill'), 'Iron Grilled Veg', 'Includes Mixed Vegetables + Choice of Rice', 15.99, '$15.99', '', 0, 5, '[]'],
+      // Grill Specialties (Iron)
+      [getCatId('iron-grill'), 'Chicken', 'Includes Mixed Vegetables + Choice of YAMY Special Rice or White Rice', 15.99, '$15.99', '', 0, 1, '[]'],
+      [getCatId('iron-grill'), 'Shrimp', 'Includes Mixed Vegetables + Choice of YAMY Special Rice or White Rice', 16.99, '$16.99', 'BEST SELLER', 1, 2, '[]'],
+      [getCatId('iron-grill'), 'Steak', 'Includes Mixed Vegetables + Choice of YAMY Special Rice or White Rice', 17.99, '$17.99', '', 0, 3, '[]'],
+      [getCatId('iron-grill'), 'Yamy Grilled Fish', 'Seasoned fish grilled fresh and served sizzling on an iron plate with mixed vegetables and your choice of YAMY Special Rice or White Rice', 16.99, '$16.99', '', 0, 4, '[]'],
+      [getCatId('iron-grill'), 'Grilled Vegetable', 'Broccoli, onion, zucchini and carrots grilled with house sauce', 11.99, '$11.99', '', 0, 5, '[]'],
 
-      // Bento Box
-      [getCatId('bento-box'), 'Chicken Bento', 'Complete bento box with chicken, rice, salad, and sides', 20.99, '$20.99', '', 0, 1, '[]'],
-      [getCatId('bento-box'), 'Steak Bento', 'Complete bento box with steak, rice, salad, and sides', 22.99, '$22.99', '', 0, 2, '[]'],
-      [getCatId('bento-box'), 'Shrimp Bento', 'Complete bento box with shrimp, rice, salad, and sides', 21.99, '$21.99', '', 0, 3, '[]'],
-      [getCatId('bento-box'), 'Steak + Shrimp Bento', 'Complete bento box with steak & shrimp, rice, salad, and sides', 24.99, '$24.99', 'POPULAR', 0, 4, '[]'],
-      [getCatId('bento-box'), 'Salmon Bento', 'Complete bento box with salmon, rice, salad, and sides', 22.99, '$22.99', '', 0, 5, '[]'],
+      // Bento Box (Iron Grill)
+      [getCatId('bento-box'), 'Chicken Bento', 'Includes Choice of YAMY Special Rice or White Rice, Mixed Vegetables, and Crispy Harumaki or Gyoza or Fruit', 18.99, '$18.99', 'BEST SELLER', 1, 1, JSON.stringify([{ label: 'Add Chicken', price: '+$4.99' }, { label: 'Add Shrimp', price: '+$5.99' }, { label: 'Add Steak', price: '+$6.99' }, { label: 'Add Salmon', price: '+$6.99' }])],
+      [getCatId('bento-box'), 'Steak Bento', 'Includes Choice of YAMY Special Rice or White Rice, Mixed Vegetables, and Crispy Harumaki or Gyoza or Fruit', 21.99, '$21.99', '', 0, 2, '[]'],
+      [getCatId('bento-box'), 'Shrimp Bento', 'Includes Choice of YAMY Special Rice or White Rice, Mixed Vegetables, and Crispy Harumaki or Gyoza or Fruit', 19.99, '$19.99', '', 0, 3, '[]'],
+      [getCatId('bento-box'), 'Steak + Shrimp Bento', 'Includes Choice of YAMY Special Rice or White Rice, Mixed Vegetables, and Crispy Harumaki or Gyoza or Fruit', 22.99, '$22.99', '', 0, 4, '[]'],
+      [getCatId('bento-box'), 'Yamy Fish Bento', 'Includes Choice of YAMY Special Rice or White Rice, Mixed Vegetables, and Crispy Harumaki or Gyoza or Fruit', 18.99, '$18.99', '', 0, 5, '[]'],
 
-      // Seafood Boil
-      [getCatId('seafood-boil'), 'Shrimp (8 pcs)', 'Fresh shrimp boiled with your choice of sauce and spice level', 11.99, '$11.99', '', 1, 1, JSON.stringify([{label:'16 pcs', price:'$20.99'}])],
-      [getCatId('seafood-boil'), 'Crawfish (1 lb)', 'Fresh crawfish boiled with your choice of sauce and spice level', 11.99, '$11.99', '', 1, 2, '[]'],
-      [getCatId('seafood-boil'), 'Snow Crab', 'Premium snow crab with your choice of sauce and spice level', 20.99, '$20.99', 'BEST SELLER', 1, 3, '[]'],
-      [getCatId('seafood-boil'), 'Black Mussels', 'Fresh mussels boiled with your choice of sauce and spice level', 11.99, '$11.99', '', 1, 4, '[]'],
-      [getCatId('seafood-boil'), 'Combo Special', 'Shrimp + Crawfish + Snow Crab', 42.99, '$42.99', 'BEST SELLER', 1, 5, '[]'],
-      [getCatId('seafood-boil'), 'Family Combo', 'Large combo for the whole family', 125.99, '$125.99', 'BEST VALUE', 1, 6, '[]'],
+      // Seafood Boil (Cajun)
+      [getCatId('seafood-boil'), 'Shrimp (8 pcs)', 'Choice of Garlic Butter or Extra Spicy Cajun. Combo includes Corn, Potato, Egg & Broccoli', 11.99, '$11.99', '', 1, 1, JSON.stringify([{ label: 'Combo', price: '$14.99' }])],
+      [getCatId('seafood-boil'), 'Shrimp (16 pcs)', 'Choice of Garlic Butter or Extra Spicy Cajun. Combo includes Corn, Potato, Egg & Broccoli', 20.99, '$20.99', '', 1, 2, JSON.stringify([{ label: 'Combo', price: '$23.99' }])],
+      [getCatId('seafood-boil'), 'Crawfish (1 lb)', 'Choice of Garlic Butter or Extra Spicy Cajun. Combo includes Corn, Potato, Egg & Broccoli', 12.99, '$12.99', '', 1, 3, JSON.stringify([{ label: 'Combo', price: '$15.99' }])],
+      [getCatId('seafood-boil'), 'Snow Crab Cluster', 'Choice of Garlic Butter or Extra Spicy Cajun. Combo includes Corn, Potato, Egg & Broccoli', 22.99, '$22.99', '', 1, 4, JSON.stringify([{ label: 'Combo', price: '$26.99' }])],
+      [getCatId('seafood-boil'), 'Black Mussels', 'Choice of Garlic Butter or Extra Spicy Cajun. Combo includes Corn, Potato, Egg & Broccoli', 11.99, '$11.99', 'BEST VALUE', 1, 5, JSON.stringify([{ label: 'Combo', price: '$14.99' }])],
+      [getCatId('seafood-boil'), 'Shrimp + Crawfish + Snow Crab', 'Choice of Garlic Butter or Extra Spicy Cajun. Combo includes Corn, Potato, Egg & Broccoli', 42.99, '$42.99', '', 1, 6, JSON.stringify([{ label: 'Combo', price: '$45.99' }])],
+      [getCatId('seafood-boil'), 'Snow Crab + Shrimp', 'Choice of Garlic Butter or Extra Spicy Cajun. Combo includes Corn, Potato, Egg & Broccoli', 31.99, '$31.99', '', 1, 7, JSON.stringify([{ label: 'Combo', price: '$34.99' }])],
+      [getCatId('seafood-boil'), 'Mussels + Shrimp', 'Choice of Garlic Butter or Extra Spicy Cajun. Combo includes Corn, Potato, Egg & Broccoli', 22.99, '$22.99', '', 1, 8, JSON.stringify([{ label: 'Combo', price: '$25.99' }])],
+      [getCatId('seafood-boil'), 'Seafood Boil Suggested Add-Ons', 'Customize your boil with extra sides and sauce', 1.50, 'From $1.00', '', 0, 9, JSON.stringify([{ label: 'Corn', price: '$1.50' }, { label: 'Potato', price: '$1.50' }, { label: 'Broccoli', price: '$1.99' }, { label: 'Cajun Garlic Butter Sauce', price: '$1.50' }, { label: 'Eggs Boiled (1)', price: '$1.00' }])],
 
       // Wings
-      [getCatId('wings'), 'Chicken Wings (7 pcs)', 'Choose your sauce: Honey Garlic, Buffalo, Wet Lemon Pepper, Dry Lemon Pepper', 11.50, '$11.50', '', 0, 1, JSON.stringify([{label:'Honey Garlic'},{label:'Buffalo'},{label:'Wet Lemon Pepper'},{label:'Dry Lemon Pepper'}])],
+      [getCatId('wings'), 'Chicken Wings (Only)', 'Choose your sauce: Honey Garlic, Buffalo, Lemon Pepper, Sweet Red Chili, Honey BBQ', 11.50, '$11.50', '', 0, 1, JSON.stringify([{ label: '7 Wings Only', price: '$11.50' }, { label: '10 Wings Only', price: '$15.99' }, { label: '15 Wings Only', price: '$22.99' }, { label: '20 Wings Only', price: '$29.99' }])],
+      [getCatId('wings'), '7 Wings Combo', 'Includes Fries & Soda', 14.99, '$14.99', 'BEST VALUE', 0, 2, '[]'],
+      [getCatId('wings'), '10 Wings Combo', 'Includes Fries & Soda', 18.99, '$18.99', '', 0, 3, '[]'],
 
-      // Fried Baskets
-      [getCatId('fried-baskets'), 'Catfish Basket', 'Golden fried catfish with fries and coleslaw', 11.99, '$11.99', '', 0, 1, '[]'],
-      [getCatId('fried-baskets'), 'Shrimp Basket', 'Crispy fried shrimp with fries and coleslaw', 11.99, '$11.99', '', 0, 2, '[]'],
-      [getCatId('fried-baskets'), 'Chicken Tender Basket', 'Tender chicken strips with fries and coleslaw', 11.99, '$11.99', '', 0, 3, '[]'],
-      [getCatId('fried-baskets'), 'Oyster Basket', 'Fried oysters with fries and coleslaw', 11.99, '$11.99', '', 0, 4, '[]'],
-      [getCatId('fried-baskets'), 'Fried Sampler', 'A sampler of all our fried favorites', 40.99, '$40.99', 'POPULAR', 0, 5, '[]'],
+      // Fried Seafood (fried-baskets)
+      [getCatId('fried-baskets'), 'Fried Catfish', 'Only = Fried Seafood Only • Basket = Includes Fries + Hush Puppies + Coleslaw', 8.99, 'From $8.99', '', 0, 1, JSON.stringify([{ label: '2 pcs (Only / Basket)', price: '$8.99 / $11.99' }, { label: '3 pcs (Only / Basket)', price: '$11.99 / $14.99' }, { label: '4 pcs (Only / Basket)', price: '$14.99 / $17.99' }, { label: '5 pcs (Only / Basket)', price: '$17.99 / $20.99' }, { label: '6 pcs (Only / Basket)', price: '$20.99 / $23.99' }])],
+      [getCatId('fried-baskets'), 'Fried Shrimp', 'Only = Fried Seafood Only • Basket = Includes Fries + Hush Puppies + Coleslaw', 8.99, 'From $8.99', '', 0, 2, JSON.stringify([{ label: '6 pcs (Only / Basket)', price: '$8.99 / $11.99' }, { label: '8 pcs (Only / Basket)', price: '$12.99 / $15.99' }, { label: '10 pcs (Only / Basket)', price: '$14.99 / $17.99' }, { label: '12 pcs (Only / Basket)', price: '$17.99 / $20.99' }, { label: '15 pcs (Only / Basket)', price: '$20.99 / $23.99' }])],
+      [getCatId('fried-baskets'), 'Fried Oyster', 'Only = Fried Seafood Only • Basket = Includes Fries + Hush Puppies + Coleslaw', 8.99, 'From $8.99', '', 0, 3, JSON.stringify([{ label: '6 pcs (Only / Basket)', price: '$8.99 / $11.99' }, { label: '8 pcs (Only / Basket)', price: '$10.99 / $13.99' }, { label: '10 pcs (Only / Basket)', price: '$12.99 / $15.99' }])],
+      [getCatId('fried-baskets'), 'Chicken Tenders', 'Only = Chicken Tenders Only • Basket = Includes Fries + Hush Puppies + Coleslaw', 8.99, 'From $8.99', '', 0, 4, JSON.stringify([{ label: '3 pcs (Only / Basket)', price: '$8.99 / $11.99' }, { label: '4 pcs (Only / Basket)', price: '$11.99 / $14.99' }, { label: '5 pcs (Only / Basket)', price: '$14.99 / $17.99' }])],
+      [getCatId('fried-baskets'), 'Catfish + Shrimp Basket', '2 pcs Catfish + 5 pcs Shrimp with Fries, Hush Puppies & Coleslaw', 15.99, '$15.99', 'BEST SELLER', 1, 5, '[]'],
+      [getCatId('fried-baskets'), 'Catfish + Shrimp + Oyster Basket', '2 pcs Catfish + 2 pcs Shrimp + 3 pcs Oysters with Fries, Hush Puppies & Coleslaw', 16.99, '$16.99', '', 0, 6, '[]'],
 
-      // Special Rice
-      [getCatId('special-rice'), 'Mom\'s Special Rice — Regular', 'Our signature fried rice', 12.99, '$12.99', '', 0, 1, '[]'],
-      [getCatId('special-rice'), 'Mom\'s Special Rice — Large', 'Our signature fried rice — large portion', 16.99, '$16.99', '', 0, 2, '[]'],
-      [getCatId('special-rice'), 'Mom\'s Special Rice — Tray', 'Our signature fried rice — tray size', 24.99, '$24.99', '', 0, 3, '[]'],
-      [getCatId('special-rice'), 'Mom\'s Special Rice — Family Tray', 'Our signature fried rice — family tray', 39.99, '$39.99', 'BEST VALUE', 0, 4, '[]'],
+      // Yamy Special Iron Rice (special-rice)
+      [getCatId('special-rice'), 'Yamy Special Iron Rice — Regular', 'Fresh fried rice with egg, onion, carrots and our signature house seasoning', 11.99, '$11.99', '', 0, 1, JSON.stringify([{ label: 'Add Chicken', price: '+$4.99' }, { label: 'Add Shrimp', price: '+$5.99' }, { label: 'Add Steak', price: '+$6.99' }])],
+      [getCatId('special-rice'), 'Yamy Special Iron Rice — Large', 'Fresh fried rice with egg, onion, carrots and our signature house seasoning', 15.99, '$15.99', '', 0, 2, '[]'],
+      [getCatId('special-rice'), 'Yamy Special Iron Rice — Party Tray', 'Fresh fried rice with egg, onion, carrots and our signature house seasoning — party tray', 24.99, '$24.99', '', 0, 3, '[]'],
 
-      // Drinks
-      [getCatId('drinks'), 'Tropical Lychee Fizz', 'Refreshing lychee soda with tropical twist', 4.99, '$4.99', '', 0, 1, '[]'],
-      [getCatId('drinks'), 'Passion Fruit Boba Splash', 'Passion fruit drink with boba pearls', 4.99, '$4.99', '', 0, 2, '[]'],
-      [getCatId('drinks'), 'Strawberry Sunset Soda', 'Sweet strawberry soda with sunset gradient', 4.99, '$4.99', '', 0, 3, '[]'],
-      [getCatId('drinks'), 'Peach Paradise Fizz', 'Peachy fizzy drink with a tropical vibe', 4.99, '$4.99', '', 0, 4, '[]'],
-      [getCatId('drinks'), 'Mom\'s Pink Love Soda', 'Our signature pink soda — made with love', 5.49, '$5.49', 'SIGNATURE', 0, 5, '[]'],
-      [getCatId('drinks'), 'Shirley Temple', 'Classic Shirley Temple', 4.99, '$4.99', '', 0, 6, '[]'],
+      // Yamy Refreshers & Drinks
+      [getCatId('drinks'), 'Mermaid Tears', 'Signature ocean refresher', 4.99, '$4.99', '', 0, 1, '[]'],
+      [getCatId('drinks'), 'Tropical Lychee Fizz', 'Lychee, lemon, sparkling soda and strawberry popping boba', 4.99, '$4.99', '', 0, 2, '[]'],
+      [getCatId('drinks'), 'Passion Fruit Boba Splash', 'Passion fruit, soda and passion fruit popping boba', 4.99, '$4.99', '', 0, 3, '[]'],
+      [getCatId('drinks'), 'Strawberry Sunset Soda', 'Strawberry puree, lemon, soda and strawberry boba', 4.99, '$4.99', '', 0, 4, '[]'],
+      [getCatId('drinks'), 'Peach Paradise Fizz', 'Peach, lemon and sparkling soda', 4.99, '$4.99', '', 0, 5, '[]'],
+      [getCatId('drinks'), 'Yamy Pink Love Soda', 'Peach, lychee, grenadine, soda and strawberry boba', 5.49, '$5.49', 'BEST VALUE', 0, 6, '[]'],
+      [getCatId('drinks'), 'Shirley Temple', 'Lemon-lime soda with grenadine and cherries', 4.99, '$4.99', '', 0, 7, '[]'],
+      [getCatId('drinks'), 'Paradise Jelly Tea', 'Refreshing tea with sweet Paradise jelly, served over ice for a light, fruity, and refreshing drink', 4.99, '$4.99', '', 0, 8, '[]'],
+      [getCatId('drinks'), 'Iced Tea (Free Refills)', 'Fresh brewed iced tea with free refills', 1.99, '$1.99', '', 0, 9, '[]'],
+      [getCatId('drinks'), 'Soda (Free Refills)', 'Choose: Coke, Diet Coke, Sprite, Dr Pepper, Orange Fanta, Lemonade', 1.99, '$1.99', '', 0, 10, '[]'],
+      [getCatId('drinks'), 'Bottled & Canned Drinks', 'Assorted bottled and canned drinks', 2.99, '$2.99', '', 0, 11, '[]'],
 
       // Soup
-      [getCatId('soup'), 'Miso Soup', 'Traditional Japanese miso soup with tofu and seaweed', 3.99, '$3.99', '', 0, 1, '[]'],
-      [getCatId('soup'), 'Seafood Soup', 'Rich seafood broth with mixed seafood', 8.99, '$8.99', '', 0, 2, '[]'],
-      [getCatId('soup'), 'Tom Yum Soup', 'Spicy and sour Thai-style soup', 7.99, '$7.99', '', 0, 3, '[]'],
+      [getCatId('soup'), 'Clear Soup', 'Light savory broth with mushrooms and green onions', 2.50, '$2.50', '', 0, 1, '[]'],
+      [getCatId('soup'), 'Miso Soup', 'Traditional soybean broth with tofu, seaweed and green onion', 2.75, '$2.75', '', 0, 2, '[]'],
 
       // Appetizers
-      [getCatId('appetizers'), 'Gyoza (6 pcs)', 'Pan-fried Japanese dumplings', 7.99, '$7.99', '', 0, 1, '[]'],
-      [getCatId('appetizers'), 'Edamame', 'Steamed soybeans with sea salt', 5.99, '$5.99', '', 0, 2, '[]'],
-      [getCatId('appetizers'), 'Fried Calamari', 'Crispy fried calamari with dipping sauce', 9.99, '$9.99', '', 0, 3, '[]'],
-      [getCatId('appetizers'), 'Spring Rolls (4 pcs)', 'Crispy vegetable spring rolls', 6.99, '$6.99', '', 0, 4, '[]'],
-      [getCatId('appetizers'), 'Crab Rangoon (6 pcs)', 'Cream cheese and crab filled wontons', 8.99, '$8.99', '', 0, 5, '[]'],
+      [getCatId('appetizers'), 'Harumaki (3 pcs)', 'Crispy Japanese vegetable spring rolls', 5.95, '$5.95', '', 0, 1, '[]'],
+      [getCatId('appetizers'), 'Gyoza (5 pcs)', 'Pan-fried pork dumplings served with dipping sauce', 6.99, '$6.99', '', 0, 2, '[]'],
+      [getCatId('appetizers'), 'Boudin Balls (3 pcs)', 'Crispy Cajun boudin rice balls', 7.99, '$7.99', '', 0, 3, JSON.stringify([{ label: '6 pcs', price: '$12.99' }])],
+      [getCatId('appetizers'), 'Cajun Boiled Eggs (3 pcs)', 'Hard-boiled eggs tossed in our signature Cajun butter sauce', 2.99, '$2.99', '', 0, 4, JSON.stringify([{ label: '5 pcs', price: '$4.99' }])],
 
-      // PoBoy
-      [getCatId('poboy'), 'Shrimp PoBoy', 'Fried shrimp on French bread with lettuce, tomato, and remoulade', 12.99, '$12.99', '', 0, 1, '[]'],
-      [getCatId('poboy'), 'Catfish PoBoy', 'Fried catfish on French bread with lettuce, tomato, and remoulade', 12.99, '$12.99', '', 0, 2, '[]'],
-      [getCatId('poboy'), 'Oyster PoBoy', 'Fried oysters on French bread with lettuce, tomato, and remoulade', 13.99, '$13.99', '', 0, 3, '[]'],
+      // Yamy Cajun Ramen Fusion
+      [getCatId('cajun-ramen'), 'Ramen — Regular', 'Chef\'s Special • Made Fresh Daily: Cajun Garlic Butter, Ramen, Egg, Corn & Broccoli', 6.99, '$6.99', '', 0, 1, '[]'],
+      [getCatId('cajun-ramen'), 'Ramen — Chicken', 'Chef\'s Special • Made Fresh Daily: Cajun Garlic Butter, Ramen, Egg, Corn & Broccoli', 9.99, '$9.99', '', 0, 2, '[]'],
+      [getCatId('cajun-ramen'), 'Ramen — Sausage', 'Chef\'s Special • Made Fresh Daily: Cajun Garlic Butter, Ramen, Egg, Corn & Broccoli', 9.99, '$9.99', '', 0, 3, '[]'],
+      [getCatId('cajun-ramen'), 'Ramen — Shrimp', 'Chef\'s Special • Made Fresh Daily: Cajun Garlic Butter, Ramen, Egg, Corn & Broccoli', 10.99, '$10.99', '', 0, 4, '[]'],
+      [getCatId('cajun-ramen'), 'Ramen — Seafood', 'Chef\'s Special • Made Fresh Daily: Cajun Garlic Butter, Ramen, Egg, Corn & Broccoli', 13.99, '$13.99', 'BEST VALUE', 0, 5, '[]'],
 
-      // Pasta
-      [getCatId('pasta'), 'Cajun Shrimp Pasta', 'Creamy cajun pasta with sautéed shrimp', 15.99, '$15.99', '', 0, 1, '[]'],
-      [getCatId('pasta'), 'Garlic Butter Salmon Pasta', 'Pasta with garlic butter salmon', 16.99, '$16.99', '', 0, 2, '[]'],
-      [getCatId('pasta'), 'Chicken Alfredo', 'Classic chicken alfredo pasta', 14.99, '$14.99', '', 0, 3, '[]'],
+      // Yamy Cajun Sandwich
+      [getCatId('cajun-sandwich'), 'Yamy Cajun Sandwich (1 PC)', 'Choose Your Protein: Catfish, Shrimp, or Chicken. Meal includes Fries + Drink', 4.99, '$4.99', '', 0, 1, JSON.stringify([{ label: '+ Fries', price: '$6.99' }, { label: 'Meal (Fries + Drink)', price: '$7.99' }])],
+      [getCatId('cajun-sandwich'), 'Yamy Cajun Sandwich (2 PCS)', 'Choose Your Protein: Catfish, Shrimp, or Chicken. Meal includes Fries + Drink', 7.99, '$7.99', 'BEST VALUE', 0, 2, JSON.stringify([{ label: '+ Fries', price: '$9.99' }, { label: 'Meal (Fries + Drink)', price: '$10.99' }])],
+
+      // Chicken Nuggets & Kids Meal
+      [getCatId('nuggets-kids'), '10 pcs Nuggets', 'Made with 100% White Meat Chicken', 6.99, '$6.99', '', 0, 1, '[]'],
+      [getCatId('nuggets-kids'), '10 pcs Nuggets Combo', 'Includes Fries & Soda', 9.99, '$9.99', '', 0, 2, '[]'],
+      [getCatId('nuggets-kids'), 'Kids Nuggets Meal', 'Includes 6 pcs Nuggets, Fries & Kids Drink', 6.99, '$6.99', '', 0, 3, '[]'],
+
+      // Po'Boy & Pasta
+      [getCatId('poboy'), 'Shrimp Pasta Bowl', 'Creamy pasta with sautéed shrimp and Cajun seasoning. Includes Egg, Potato & Broccoli', 12.99, '$12.99', '', 0, 1, JSON.stringify([{ label: 'Extra Shrimp (5 pcs)', price: '$4.99' }, { label: 'Extra Chicken (4 oz)', price: '$3.99' }, { label: 'Extra Black Mussels (1/2 lb)', price: '$4.99' }, { label: 'Extra Cajun Sausage (1 pc)', price: '$3.99' }])],
+      [getCatId('poboy'), 'Chicken Pasta Bowl', 'Creamy Cajun pasta bowl with chicken. Includes Egg, Potato & Broccoli', 12.99, '$12.99', 'BEST VALUE', 0, 2, '[]'],
+      [getCatId('poboy'), 'Chicken & Shrimp Pasta Bowl', 'Creamy Cajun pasta bowl with chicken and shrimp. Includes Egg, Potato & Broccoli', 15.99, '$15.99', '', 0, 3, '[]'],
+      [getCatId('poboy'), 'Black Mussels Pasta Bowl', 'Creamy Cajun pasta bowl with black mussels. Includes Egg, Potato & Broccoli', 12.99, '$12.99', '', 0, 4, '[]'],
+      [getCatId('poboy'), 'Seafood Pasta Bowl', 'Shrimp & Black Mussels. Includes Egg, Potato & Broccoli', 17.99, '$17.99', '', 0, 5, '[]'],
+      [getCatId('poboy'), 'Po\'Boy (Shrimp, Catfish, or Chicken)', 'Choice of Shrimp, Catfish, or Chicken', 8.99, '$8.99', 'BEST VALUE', 0, 6, JSON.stringify([{ label: 'Half Po\'Boy', price: '$8.99' }, { label: 'Half Po\'Boy + Fries', price: '$10.99' }, { label: 'Full Po\'Boy', price: '$10.99' }, { label: 'Full Po\'Boy + Fries', price: '$12.99' }])],
+
+      // Grilled Cajun Seafood
+      [getCatId('grilled-cajun-seafood'), 'Grilled Catfish (2 pcs)', 'All Include Side: Coleslaw, Hush Puppies & Steamed White Rice', 0, 'Ask Server', 'BEST VALUE', 0, 1, '[]'],
+      [getCatId('grilled-cajun-seafood'), 'Grilled Shrimp (6 pcs)', 'All Include Side: Coleslaw, Hush Puppies & Steamed White Rice', 12.99, '$12.99', '', 0, 2, '[]'],
+      [getCatId('grilled-cajun-seafood'), 'Grilled Shrimp (10 pcs)', 'All Include Side: Coleslaw, Hush Puppies & Steamed White Rice', 15.99, '$15.99', '', 0, 3, '[]'],
+      [getCatId('grilled-cajun-seafood'), 'Grilled Catfish + Shrimp', 'All Include Side: Coleslaw, Hush Puppies & Steamed White Rice', 16.99, '$16.99', '', 0, 4, '[]'],
+
+      // Beignets
+      [getCatId('beignets'), 'Beignets (3 pcs)', 'Hot French-style pastries dusted with powdered sugar. Add Dipping Sauce (+$0.50): Chocolate, Strawberry, Honey', 5.99, '$5.99', '', 0, 1, JSON.stringify([{ label: '6 pcs', price: '$9.99' }, { label: '9 pcs', price: '$13.99' }, { label: 'Dipping Sauce (Chocolate / Strawberry / Honey)', price: '+$0.50' }])],
 
       // Sides
-      [getCatId('sides'), 'French Fries', 'Crispy golden french fries', 4.99, '$4.99', '', 0, 1, '[]'],
-      [getCatId('sides'), 'Corn on the Cob', 'Buttered corn on the cob', 3.99, '$3.99', '', 0, 2, '[]'],
-      [getCatId('sides'), 'Coleslaw', 'Fresh creamy coleslaw', 3.99, '$3.99', '', 0, 3, '[]'],
-      [getCatId('sides'), 'Steamed Rice', 'White steamed rice', 2.99, '$2.99', '', 0, 4, '[]'],
-      [getCatId('sides'), 'Fried Rice', 'Classic fried rice', 5.99, '$5.99', '', 0, 5, '[]'],
-      [getCatId('sides'), 'Mixed Vegetables', 'Stir-fried mixed vegetables', 4.99, '$4.99', '', 0, 6, '[]'],
+      [getCatId('sides'), 'Hush Puppies (10)', 'Golden fried hush puppies', 5.99, '$5.99', '', 0, 1, '[]'],
+      [getCatId('sides'), 'Coleslaw', 'Fresh creamy coleslaw', 0.99, '$0.99', '', 0, 2, '[]'],
+      [getCatId('sides'), 'Fries Small', 'Crispy golden french fries (Small)', 3.99, '$3.99', '', 0, 3, '[]'],
+      [getCatId('sides'), 'Fries Large', 'Crispy golden french fries (Large)', 5.99, '$5.99', '', 0, 4, '[]'],
+      [getCatId('sides'), 'Extra Sauce', 'Side dipping sauce', 0.50, '$0.50', '', 0, 5, '[]'],
+      [getCatId('sides'), 'Side Yamy Special Rice', 'Side portion of our signature fried rice', 4.50, '$4.50', '', 0, 6, '[]'],
+      [getCatId('sides'), 'Side White Rice', 'Side portion of steamed white rice', 2.50, '$2.50', '', 0, 7, '[]'],
     ];
 
     const insertMany = db.transaction((list) => {

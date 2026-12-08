@@ -2,7 +2,7 @@ export default function Footer() {
   return (
     <footer className="footer" id="footer">
       <div className="container">
-        <div className="footer-brand">Mom's <span>Cooking</span></div>
+        <div className="footer-brand">Yamy <span>Seafood &amp; Grill</span></div>
         <div className="footer-slogan">Made With Love, Served With Care</div>
 
         <div className="footer-socials">
@@ -18,7 +18,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-copy">
-          Mom's Cooking © {new Date().getFullYear()}. All rights reserved.
+          Yamy Seafood &amp; Grill © {new Date().getFullYear()}. All rights reserved.
         </div>
       </div>
     </footer>

@@ -25,7 +25,7 @@ export default function Login() {
     <div className="login-page">
       <div className="login-card">
         <div className="login-brand">
-          <h1>Mom's <span>Cooking</span></h1>
+          <h1>Yamy <span>Seafood &amp; Grill</span></h1>
           <p>Admin Dashboard</p>
         </div>
 

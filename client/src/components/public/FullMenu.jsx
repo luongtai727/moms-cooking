@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { categoriesApi, menuItemsApi } from '../../utils/api';
+import { categoriesApi, menuItemsApi, getImageUrl } from '../../utils/api';
 import SectionTitle from '../shared/SectionTitle';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 
@@ -50,18 +50,32 @@ export default function FullMenu() {
                 </button>
                 <div className={`accordion-content ${openCat === cat.id ? 'open' : ''}`}>
                   <div className="accordion-body">
-                    {catItems.map(item => (
-                      <div className="accordion-menu-item" key={item.id}>
-                        <div>
-                          <div className="accordion-menu-item-name">
-                            {item.name}
-                            {item.badge && <span className="badge badge-red" style={{marginLeft: '0.5rem', fontSize: '0.6rem'}}>{item.badge}</span>}
+                    {catItems.map(item => {
+                      const isUnavailable = item.is_available === 0 || item.is_available === false;
+                      return (
+                        <div className={`accordion-menu-item ${isUnavailable ? 'is-unavailable-card' : ''}`} key={item.id}>
+                          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem' }}>
+                            {item.image && (
+                              <img
+                                src={getImageUrl(item.image)}
+                                alt={item.name}
+                                loading="lazy"
+                                style={{ width: '48px', height: '48px', borderRadius: '8px', objectFit: 'cover', flexShrink: 0 }}
+                              />
+                            )}
+                            <div>
+                              <div className="accordion-menu-item-name">
+                                {item.name}
+                                {item.badge && <span className="badge badge-red" style={{marginLeft: '0.5rem', fontSize: '0.6rem'}}>{item.badge}</span>}
+                                {isUnavailable && <span className="badge badge-unavailable" style={{marginLeft: '0.5rem', fontSize: '0.6rem'}}>Unavailable</span>}
+                              </div>
+                              {item.description && <div className="accordion-menu-item-desc">{item.description}</div>}
+                            </div>
                           </div>
-                          {item.description && <div className="accordion-menu-item-desc">{item.description}</div>}
+                          <span className="accordion-menu-item-price">{item.price_label}</span>
                         </div>
-                        <span className="accordion-menu-item-price">{item.price_label}</span>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               </div>

@@ -74,11 +74,11 @@ export default function CategoryManager() {
             <tbody>
               {categories.map(cat => (
                 <tr key={cat.id}>
-                  <td style={{ fontSize: '1.5rem' }}>{cat.icon}</td>
-                  <td><strong>{cat.name}</strong></td>
-                  <td style={{ color: 'var(--text-secondary)' }}>{cat.slug}</td>
-                  <td>{cat.display_order}</td>
-                  <td>
+                  <td data-label="Icon" style={{ fontSize: '1.5rem' }}>{cat.icon}</td>
+                  <td data-label="Name"><strong>{cat.name}</strong></td>
+                  <td data-label="Slug" style={{ color: 'var(--text-secondary)' }}>{cat.slug}</td>
+                  <td data-label="Order">{cat.display_order}</td>
+                  <td data-label="Actions">
                     <div className="admin-table-actions">
                       <button className="admin-btn-edit" onClick={() => openEdit(cat)}>✏️</button>
                       <button className="admin-btn-delete" onClick={() => handleDelete(cat.id)}>🗑️</button>

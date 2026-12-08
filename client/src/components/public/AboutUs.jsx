@@ -10,9 +10,9 @@ export default function AboutUs() {
         <SectionTitle label="Our Story" title="About Us" />
         <div className="about-content scroll-reveal" ref={ref}>
           <p className="about-text">
-            Mom's Cooking combines Japanese Iron Grill traditions with Southern Cajun Seafood flavors 
+            Yamy Seafood &amp; Grill combines Japanese Iron Grill traditions with Southern Cajun Seafood flavors 
             to create unforgettable meals made fresh to order. Every dish is prepared with the same love 
-            and care that a mother puts into cooking for her family.
+            and care that goes into cooking for family.
           </p>
 
           <div className="about-features">
