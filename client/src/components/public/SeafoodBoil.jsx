@@ -14,8 +14,8 @@ export default function SeafoodBoil() {
       .catch(console.error);
   }, []);
 
-  const sauces = ['Garlic Butter', 'Cajun', 'Extra Spicy Cajun'];
-  const spices = ['Mild', 'Medium', 'Hot'];
+  const sauces = ['Garlic Butter', 'Cajun'];
+  const includes = ['Corn', 'Potato', 'Egg', 'Broccoli'];
 
   return (
     <section className="section seafood-boil-section" id="seafood">
@@ -28,18 +28,18 @@ export default function SeafoodBoil() {
           ))}
         </div>
 
-        {/* Sauce & Spice Options */}
+        {/* Sauce & Combo Includes */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-4)', maxWidth: '600px', margin: '3rem auto 0' }}>
           <div className="options-group">
-            <h4>🌶️ Sauce</h4>
+            <h4>🌶️ Choose Sauce</h4>
             <div className="options-tags">
               {sauces.map(s => <span className="option-tag" key={s}>{s}</span>)}
             </div>
           </div>
           <div className="options-group">
-            <h4>🔥 Spice Level</h4>
+            <h4>🌽 Includes</h4>
             <div className="options-tags">
-              {spices.map(s => <span className="option-tag" key={s}>{s}</span>)}
+              {includes.map(s => <span className="option-tag" key={s}>{s}</span>)}
             </div>
           </div>
         </div>

@@ -28,7 +28,7 @@ export default function HouseFavorites() {
       '4 Classic Sides (Perfect for 4 Adults)',
     ],
     'Fried Sampler': [
-      'Choose any 3: Catfish, Shrimp, Oyster, Chicken Tenders, Cajun Pork Strips',
+      'Choose any 3: Catfish, Shrimp, Oyster, Chicken Tenders',
       'Basket includes Fries, Hush Puppies & Coleslaw',
     ],
   };

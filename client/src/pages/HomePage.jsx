@@ -3,8 +3,8 @@ import Hero from '../components/public/Hero';
 import HouseFavorites from '../components/public/HouseFavorites';
 import IronGrill from '../components/public/IronGrill';
 import BentoBox from '../components/public/BentoBox';
+import SizzlingPlates from '../components/public/SizzlingPlates';
 import SeafoodBoil from '../components/public/SeafoodBoil';
-import Wings from '../components/public/Wings';
 import FriedBaskets from '../components/public/FriedBaskets';
 import SpecialRice from '../components/public/SpecialRice';
 import Drinks from '../components/public/Drinks';
@@ -23,8 +23,8 @@ export default function HomePage() {
         <HouseFavorites />
         <IronGrill />
         <BentoBox />
+        <SizzlingPlates />
         <SeafoodBoil />
-        <Wings />
         <FriedBaskets />
         <SpecialRice />
         <Drinks />

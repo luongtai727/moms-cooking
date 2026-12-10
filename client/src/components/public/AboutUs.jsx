@@ -21,12 +21,12 @@ export default function AboutUs() {
               <h4>Fresh Seafood</h4>
             </div>
             <div className="about-feature">
-              <div className="about-feature-icon">🍗</div>
-              <h4>Fresh Wings</h4>
+              <div className="about-feature-icon">🔥</div>
+              <h4>Fresh Hibachi</h4>
             </div>
             <div className="about-feature">
-              <div className="about-feature-icon">🔥</div>
-              <h4>Fresh Iron Grill</h4>
+              <div className="about-feature-icon">🍳</div>
+              <h4>Sizzling Plates</h4>
             </div>
           </div>
 

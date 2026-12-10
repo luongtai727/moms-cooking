@@ -12,7 +12,7 @@ export default function MenuCard({ item, featured = false, showImage = true }) {
           {item.image ? (
             <img src={getImageUrl(item.image)} alt={item.name} loading="lazy" />
           ) : (
-            <div className="placeholder-img">{item.category_slug === 'iron-grill' ? '🔥' : item.category_slug === 'bento-box' ? '🍱' : item.category_slug === 'seafood-boil' ? '🦐' : item.category_slug === 'wings' ? '🍗' : item.category_slug === 'fried-baskets' ? '🧺' : '🍽️'}</div>
+            <div className="placeholder-img">{item.category_slug === 'iron-grill' ? '🔥' : item.category_slug === 'bento-box' ? '🍱' : item.category_slug === 'sizzling-plates' ? '🍳' : item.category_slug === 'seafood-boil' ? '🦐' : item.category_slug === 'wings' ? '🍗' : item.category_slug === 'fried-baskets' ? '🧺' : '🍽️'}</div>
           )}
           {(item.badge || isUnavailable) && (
             <div className="menu-card-badge">

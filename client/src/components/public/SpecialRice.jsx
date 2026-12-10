@@ -19,25 +19,27 @@ export default function SpecialRice() {
   return (
     <section className="section" id="special-rice" style={{ background: 'var(--bg-secondary)' }}>
       <div className="container">
-        <SectionTitle label="Signature Dish" title="Yamy Special Iron Rice" />
+        <SectionTitle label="Signature Dish" title="Yamy Special Rice" />
         <div className="stagger-children" ref={ref} style={{ maxWidth: '500px', margin: '0 auto' }}>
           <div className="menu-card">
             <div className="menu-card-image">
               {riceImage ? (
-                <img src={getImageUrl(riceImage)} alt="Yamy Special Iron Rice" loading="lazy" />
+                <img src={getImageUrl(riceImage)} alt="Yamy Special Rice" loading="lazy" />
               ) : (
                 <div className="placeholder-img">🍚</div>
               )}
             </div>
             <div className="menu-card-body">
-              <h3 className="menu-card-name">Yamy Special Iron Rice</h3>
-              <p className="menu-card-description">Fresh fried rice with egg, onion, carrots and our signature house seasoning.</p>
+              <h3 className="menu-card-name">Yamy Special Rice</h3>
+              <p className="menu-card-description">Fresh fried rice with egg, onion, carrots and our signature house seasoning. You choose: Chicken or Shrimp.</p>
               <div className="size-options">
                 {items.map(item => {
                   const isUnavailable = item.is_available === 0 || item.is_available === false;
                   const size = item.name
+                    .replace("Yamy Special Rice — ", "")
                     .replace("Yamy Special Iron Rice — ", "")
                     .replace("Mom's Special Rice — ", "")
+                    .replace("Yamy Special Rice", "Regular")
                     .replace("Yamy Special Iron Rice", "Regular")
                     .replace("Mom's Special Rice", "Regular");
                   return (

@@ -17,7 +17,7 @@ export default function IronGrill() {
   return (
     <section className="section" id="iron-grill" style={{ background: 'var(--bg-secondary)' }}>
       <div className="container">
-        <SectionTitle label="Sizzling Hot" title="Iron Grill Specialties" />
+        <SectionTitle label="Fresh Hibachi" title="Hibachi" />
         <div className="grid-3 stagger-children" ref={ref}>
           {items.map(item => (
             <MenuCard key={item.id} item={item} />

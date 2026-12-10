@@ -4,18 +4,19 @@ import SectionTitle from '../shared/SectionTitle';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 
 const drinkEmojis = {
-  'Mermaid Tears': '🧜‍♀️',
   'Tropical Lychee Fizz': '🍹',
   'Passion Fruit Boba Splash': '🧋',
   'Strawberry Sunset Soda': '🍓',
   'Peach Paradise Fizz': '🍑',
+  'YAMY Pink Love Soda': '💗',
   'Yamy Pink Love Soda': '💗',
-  "Mom's Pink Love Soda": '💗',
   'Shirley Temple': '🍒',
-  'Paradise Jelly Tea': '🍹',
+  'YAMY Milk Tea': '🧋',
+  'YAMY Vietnamese Iced Coffee': '☕',
   'Iced Tea (Free Refills)': '🧊',
   'Soda (Free Refills)': '🥤',
-  'Bottled & Canned Drinks': '🥫',
+  'Bottled Drinks': '🍾',
+  'Canned Drinks': '🥫',
 };
 
 export default function Drinks() {

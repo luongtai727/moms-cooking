@@ -17,7 +17,7 @@ export default function Hero() {
           </h1>
           <p className="hero-slogan">Made With Love, Served With Care</p>
           <p className="hero-subtitle">
-            Seafood <span>•</span> Wings <span>•</span> Iron Grill
+            Seafood <span>•</span> Hibachi <span>•</span> Cajun Boil
           </p>
 
           <div className="services-row">
