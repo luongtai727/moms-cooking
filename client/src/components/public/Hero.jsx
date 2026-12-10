@@ -4,8 +4,8 @@ export default function Hero() {
       <section className="hero" id="hero">
         <div className="hero-bg">
           <img
-            src="https://images.unsplash.com/photo-1559737558-2f5a35f4523b?w=1920&q=80"
-            alt="Seafood Boil at Yamy Seafood & Grill"
+            src="/images/hero-bg.jpg"
+            alt="Warm dining table with grilled dishes and seafood at Yamy Seafood & Grill"
             fetchPriority="high"
           />
         </div>
